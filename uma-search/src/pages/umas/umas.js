@@ -1,73 +1,77 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './umas.css';
 
 export function Search() {
-    const [umas, setUmas] = useState(null);
-    const [isVisible, setIsVisible] = useState(false);
-    const [isLoading, setIsLoading] = useState(false);
+    const [umas, setUmas] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
 
-    async function toggleList() {
-        if (isVisible) {
-            setIsVisible(false);
-            return;
-        }
+    useEffect(() => {
+        async function loadUmas() {
+            try {
+                const response = await fetch('/api/umas');
+                if (!response.ok) {
+                    throw new Error(`Could not load Umas (${response.status}).`);
+                }
 
-        if (umas !== null) {
-            setIsVisible(true);
-            return;
-        }
+                const data = await response.json();
+                if (!Array.isArray(data)) {
+                    throw new Error('The Umas response was not a list.');
+                }
 
-        setIsLoading(true);
-        setError('');
-
-        try {
-            const response = await fetch('/api/umas');
-            if (!response.ok) {
-                throw new Error(`Could not load Umas (${response.status}).`);
+                setUmas(data);
+            } catch (fetchError) {
+                setError(fetchError.message);
+            } finally {
+                setIsLoading(false);
             }
-
-            const data = await response.json();
-            if (!Array.isArray(data)) {
-                throw new Error('The Umas response was not a list.');
-            }
-
-            setUmas(data);
-            setIsVisible(true);
-        } catch (fetchError) {
-            setError(fetchError.message);
-        } finally {
-            setIsLoading(false);
         }
-    }
+
+        loadUmas();
+    }, []);
 
     return (
         <section className="umas-list-page">
-            <button
-                className="umas-list-toggle"
-                type="button"
-                onClick={toggleList}
-                disabled={isLoading}
-                aria-expanded={isVisible}
-            >
-                {isLoading ? 'Loading Umas...' : isVisible ? 'Hide Umas' : 'Show all Umas'}
-            </button>
-
+            <h1>All Umas</h1>
+            {isLoading && <p>Loading Umas...</p>}
             {error && <p className="umas-list-error" role="alert">{error}</p>}
-
-            {isVisible && (
-                <ul className="umas-list">
-                    {umas.length === 0 ? (
-                        <li>No Umas found.</li>
-                    ) : (
-                        umas.map((uma) => (
-                            <li key={uma.id}>
-                                <Link to={`/uma/${uma.id}`}>{uma.name}</Link>
-                            </li>
-                        ))
-                    )}
-                </ul>
+            {!isLoading && !error && umas.length === 0 && <p>No Umas found.</p>}
+            {!isLoading && umas.length > 0 && (
+                <div className="umas-table-container">
+                    <table className="umas-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">Birth</th>
+                                <th scope="col">Height</th>
+                                <th scope="col">Dormitory</th>
+                                <th scope="col">Speed</th>
+                                <th scope="col">Stamina</th>
+                                <th scope="col">Power</th>
+                                <th scope="col">Guts</th>
+                                <th scope="col">Wit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {umas.map((uma) => (
+                                <tr key={uma.id}>
+                                    <th scope="row">
+                                        <Link to={`/uma/${uma.id}`}>{uma.name ?? '-'}</Link>
+                                    </th>
+                                    <td>{uma.birth ?? '-'}</td>
+                                    <td>{uma.height ?? '-'}</td>
+                                    <td>{uma.dorm ?? '-'}</td>
+                                    <td>{uma.speed ?? '-'}</td>
+                                    <td>{uma.stamina ?? '-'}</td>
+                                    <td>{uma.power ?? '-'}</td>
+                                    <td>{uma.guts ?? '-'}</td>
+                                    <td>{uma.wit ?? '-'}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             )}
         </section>
     );

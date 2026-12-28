@@ -4,7 +4,7 @@ export default {
 
     if (url.pathname === "/api/umas" && request.method === "GET") {
       const { results } = await env.DB.prepare(
-        "SELECT id, name FROM uma ORDER BY name"
+        "SELECT id, name, birth, height, dorm, speed, stamina, power, guts, wit FROM uma ORDER BY name"
       ).all();
 
       return Response.json(results);

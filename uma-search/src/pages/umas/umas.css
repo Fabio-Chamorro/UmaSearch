@@ -2,40 +2,37 @@
   text-align: left;
 }
 
-.umas-list-toggle {
+.umas-table-container {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.umas-table {
+  width: 100%;
+  min-width: 48rem;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.umas-table th,
+.umas-table td {
   padding: 0.75rem 1rem;
-  border: 0;
-  border-radius: 0.25rem;
-  background-color: #1f1f1f;
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
+  border-bottom: 1px solid #d1d5db;
+  white-space: nowrap;
 }
 
-.umas-list-toggle:hover:not(:disabled) {
-  background-color: #383838;
+.umas-table thead {
+  background-color: #f3f4f6;
 }
 
-.umas-list-toggle:focus-visible {
-  outline: 2px solid #383838;
-  outline-offset: 3px;
+.umas-table a {
+  color: #1f1f1f;
+  text-decoration: underline;
 }
 
-.umas-list-toggle:disabled {
-  cursor: wait;
-  opacity: 0.7;
-}
-
-.umas-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: 0.5rem 1.5rem;
-  margin: 1rem 0 0;
-  padding-left: 1.5rem;
-}
-
-.umas-list a {
-  color: inherit;
+.umas-table tbody tr:hover {
+  background-color: #f9fafb;
 }
 
 .umas-list-error {
