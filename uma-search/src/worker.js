@@ -2,6 +2,14 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    if (url.pathname === "/api/umas" && request.method === "GET") {
+      const { results } = await env.DB.prepare(
+        "SELECT id, name FROM uma ORDER BY name"
+      ).all();
+
+      return Response.json(results);
+    }
+
     if (url.pathname === ("/api/uma") && request.method === "GET") {
       // Handle the API request for fetching a specific UMA
         const id = url.searchParams.get("id");
