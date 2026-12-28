@@ -2,17 +2,15 @@ import { useParams } from 'react-router-dom';
 
 export function Uma() {
     let { id } = useParams();
+    const [name, setName] = useState('Generic Uma Name');
 
-    async function fetchData() {
-        try {
-            const response = await fetch(`https://api.example.com/uma/${id}`);
-            return await response.json();
-        } catch (error) {
-            console.error('Error fetching data:', error);
-        }
-    }
-
-    let {name, description} = fetchData();
+    useEffect(() => {
+        // Fetch data based on the id parameter
+        fetch(`/api/uma?id=${id}`).then(r => r.json()).then(data => {
+            // Handle the fetched data
+            setName(data.name);
+        });
+    }, [id]);
 
     return (
         <div>
@@ -20,7 +18,6 @@ export function Uma() {
             <p>This is the Uma page.</p>
             <p>This will contain information about Uma {id}.</p>
             <p>Name: {name}</p>
-            <p>Description: {description}</p>
         </div>
     );
 }
