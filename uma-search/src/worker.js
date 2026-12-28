@@ -2,10 +2,6 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.pathname.startsWith("/api/")) {
-      return Response.json({ ok: true, path: url.pathname });
-    }
-
     if (url.pathname === ("/api/uma?id=*") && request.method === "GET") {
       // Handle the API request for fetching a specific UMA
         const id = url.searchParams.get("id");
