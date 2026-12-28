@@ -2,10 +2,16 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.pathname === ("/api/uma?id=*") && request.method === "GET") {
+    if (url.pathname === ("/api/uma") && request.method === "GET") {
       // Handle the API request for fetching a specific UMA
         const id = url.searchParams.get("id");
+
+        if (!id) {
+          return Response.json({ error: "id query parameter is required" }, { status: 400 });
+        }
+
         const umaData = await env.DB.prepare("SELECT * FROM uma WHERE id = ?").bind(id).first();
+
         if (umaData) {
             return new Response(JSON.stringify(umaData), {
                 headers: { "Content-Type": "application/json" },
@@ -16,6 +22,10 @@ export default {
                 headers: { "Content-Type": "application/json" },
             });
         }
+    }
+
+    if (url.pathname.startsWith("/api/")) {
+      return Response.json({ error: "Not found", path: url.pathname }, { status: 404 });
     }
 
     return env.ASSETS.fetch(request);
