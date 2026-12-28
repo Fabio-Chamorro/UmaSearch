@@ -3,7 +3,7 @@ import './App.css';
 import { Routes, Route } from 'react-router-dom';
 import { Navbar } from './pages/navbar/navbar.js';
 import { Home } from './pages/home/home.js';
-import { Test } from './pages/test/test.js';
+import { Uma } from './pages/uma/uma.js';
 
 
 
@@ -13,7 +13,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Navbar />}>
             <Route index element={<Home />} />
-            <Route path="/test" element={<Test />} />
+            <Route path="/uma/:id" element={<Uma />} />
           </Route>
         </Routes>
     </div>
