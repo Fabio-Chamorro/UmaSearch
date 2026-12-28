@@ -1,0 +1,43 @@
+.umas-list-page {
+  text-align: left;
+}
+
+.umas-list-toggle {
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background-color: #1f1f1f;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.umas-list-toggle:hover:not(:disabled) {
+  background-color: #383838;
+}
+
+.umas-list-toggle:focus-visible {
+  outline: 2px solid #383838;
+  outline-offset: 3px;
+}
+
+.umas-list-toggle:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.umas-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.umas-list a {
+  color: inherit;
+}
+
+.umas-list-error {
+  color: #b42318;
+}

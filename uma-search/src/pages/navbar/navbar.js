@@ -9,6 +9,7 @@ export function Navbar() {
                 <div className="navbar-logo-placeholder" aria-hidden="true" />
                 <nav className="navbar-links" aria-label="Navegación principal">
                     <Link to="/">Home</Link>
+                    <Link to="/search">Search</Link>
                     <Link to="/uma/1">Test</Link>
                 </nav>
             </header>
