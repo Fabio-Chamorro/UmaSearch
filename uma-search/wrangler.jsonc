@@ -1,7 +1,7 @@
 {
   "name": "umasearch",
   "compatibility_date": "2026-12-17",
-  "main": "src/index.js",
+  "main": "src/worker.js",
   "upload_source_maps": true,
   "assets": {
     "directory": "./build",
