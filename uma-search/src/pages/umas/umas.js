@@ -22,6 +22,7 @@ export function Search() {
     const [error, setError] = useState('');
     const [filters, setFilters] = useState(emptyFilters);
     const [areFiltersVisible, setAreFiltersVisible] = useState(true);
+    const [sort, setSort] = useState(null);
 
     const filteredUmas = useMemo(
         () => umas.filter((uma) =>
@@ -33,8 +34,55 @@ export function Search() {
         [umas, filters]
     );
 
+    const sortedUmas = useMemo(() => {
+        const sortKey = sort ? sort.key : 'id';
+        const direction = sort?.direction === 'desc' ? -1 : 1;
+
+        return [...filteredUmas].sort((umaA, umaB) => {
+            const valueA = umaA[sortKey];
+            const valueB = umaB[sortKey];
+
+            if (valueA == null || valueB == null) {
+                return valueA == null ? (valueB == null ? 0 : 1) : -1;
+            }
+
+            const comparison = typeof valueA === 'number' && typeof valueB === 'number'
+                ? valueA - valueB
+                : String(valueA).localeCompare(String(valueB), undefined, {
+                    numeric: true,
+                    sensitivity: 'base',
+                });
+
+            if (comparison !== 0) {
+                return comparison * direction;
+            }
+
+            if (sortKey !== 'id') {
+                return String(umaA.id).localeCompare(String(umaB.id), undefined, {
+                    numeric: true,
+                });
+            }
+
+            return 0;
+        });
+    }, [filteredUmas, sort]);
+
     function updateFilter(key, value) {
         setFilters((currentFilters) => ({ ...currentFilters, [key]: value }));
+    }
+
+    function toggleSort(key) {
+        setSort((currentSort) => {
+            if (currentSort?.key !== key) {
+                return { key, direction: 'asc' };
+            }
+
+            if (currentSort.direction === 'asc') {
+                return { key, direction: 'desc' };
+            }
+
+            return null;
+        });
     }
 
     useEffect(() => {
@@ -119,12 +167,33 @@ export function Search() {
                                 <thead>
                                     <tr>
                                         {columns.map(({ key, label }) => (
-                                            <th key={key} scope="col">{label}</th>
+                                            <th
+                                                key={key}
+                                                scope="col"
+                                                aria-sort={
+                                                    sort?.key === key
+                                                        ? sort.direction === 'asc' ? 'ascending' : 'descending'
+                                                        : undefined
+                                                }
+                                            >
+                                                <button
+                                                    type="button"
+                                                    className="umas-sort-button"
+                                                    onClick={() => toggleSort(key)}
+                                                >
+                                                    {label}
+                                                    <span aria-hidden="true">
+                                                        {sort?.key === key
+                                                            ? sort.direction === 'asc' ? ' ↑' : ' ↓'
+                                                            : ''}
+                                                    </span>
+                                                </button>
+                                            </th>
                                         ))}
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {filteredUmas.map((uma) => (
+                                    {sortedUmas.map((uma) => (
                                         <tr key={uma.id}>
                                             {columns.map(({ key }) => (
                                                 key === 'name' ? (
