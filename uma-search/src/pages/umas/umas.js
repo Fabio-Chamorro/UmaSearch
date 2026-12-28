@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import './umas.css';
 
 const columns = [
@@ -17,10 +17,14 @@ const columns = [
 const emptyFilters = Object.fromEntries(columns.map(({ key }) => [key, '']));
 
 export function Search() {
+    const [searchParams] = useSearchParams();
     const [umas, setUmas] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
-    const [filters, setFilters] = useState(emptyFilters);
+    const [filters, setFilters] = useState(() => ({
+        ...emptyFilters,
+        name: searchParams.get('name') ?? '',
+    }));
     const [areFiltersVisible, setAreFiltersVisible] = useState(true);
     const [sort, setSort] = useState(null);
 
@@ -66,6 +70,14 @@ export function Search() {
             return 0;
         });
     }, [filteredUmas, sort]);
+
+    useEffect(() => {
+        const name = searchParams.get('name');
+        setFilters((currentFilters) => ({
+            ...currentFilters,
+            name: name ?? '',
+        }));
+    }, [searchParams]);
 
     function updateFilter(key, value) {
         setFilters((currentFilters) => ({ ...currentFilters, [key]: value }));

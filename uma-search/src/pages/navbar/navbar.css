@@ -9,24 +9,43 @@
   display: flex;
   align-items: center;
   gap: clamp(0.75rem, 2vw, 2rem);
-  min-height: 5rem;
+  min-height: 4.75rem;
   padding: 0 clamp(1rem, 4vw, 2rem);
   box-sizing: border-box;
-  background-color: #000;
+  background-color: #172033;
   color: #fff;
 }
 
-.navbar-logo-placeholder {
-  width: clamp(2.5rem, 6vw, 3rem);
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.navbar-brand > span:last-child span {
+  color: #d7f56b;
+}
+
+.navbar-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
   aspect-ratio: 1;
-  flex: 0 0 clamp(2.5rem, 6vw, 3rem);
-  background-color: #808080;
+  background: #d7f56b;
+  color: #172033;
+  font-size: 1.15rem;
 }
 
 .navbar-links {
   display: flex;
   align-self: stretch;
   align-items: stretch;
+  margin-left: auto;
 }
 
 .navbar-links a {
@@ -34,19 +53,26 @@
   align-items: center;
   justify-content: center;
   padding: 0 clamp(0.75rem, 2vw, 1.25rem);
-  background-color: #1f1f1f;
-  color: #fff;
+  border-bottom: 3px solid transparent;
+  color: #cdd3df;
+  font-size: 0.9rem;
+  font-weight: 700;
   text-decoration: none;
-  transition: background-color 150ms ease;
+  transition: color 150ms ease, border-color 150ms ease;
 }
 
 .navbar-links a:hover {
-  background-color: #383838;
+  color: #fff;
 }
 
 .navbar-links a:focus-visible {
   outline: 2px solid #fff;
   outline-offset: -4px;
+}
+
+.navbar-links a.active {
+  border-bottom-color: #d7f56b;
+  color: #fff;
 }
 
 .page-content {
@@ -55,16 +81,21 @@
 }
 
 .page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
   box-sizing: border-box;
   width: 100%;
   padding: clamp(1rem, 3vw, 1.5rem) clamp(1rem, 4vw, 2rem);
-  border: 1px solid #d1d5db;
-  background-color: #f3f4f6;
+  background: #eef1f7;
+  color: #697187;
+  font-size: 0.85rem;
 }
 
-.page-footer h2 {
-  margin: 0;
-  font-size: clamp(1.1rem, 3vw, 1.5rem);
+.page-footer-brand {
+  color: #172033;
+  font-weight: 900;
+  letter-spacing: 0.08em;
 }
 
 @media (max-width: 480px) {
@@ -74,18 +105,20 @@
     padding: 0 0.75rem;
   }
 
-  .navbar-logo-placeholder {
-    width: 2.5rem;
-    flex-basis: 2.5rem;
-  }
-
   .navbar-links {
-    flex: 1;
     min-width: 0;
   }
 
   .navbar-links a {
-    flex: 1;
     padding: 0 0.5rem;
+  }
+
+  .navbar-brand > span:last-child {
+    display: none;
+  }
+
+  .page-footer {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
