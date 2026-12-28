@@ -10,6 +10,7 @@ export function Uma() {
         fetch(`/api/uma?id=${id}`).then(r => r.json()).then(data => {
             // Handle the fetched data
             setName(data.name);
+            console.log('Fetched data for UMA:', data);
         });
     }, [id]);
 
