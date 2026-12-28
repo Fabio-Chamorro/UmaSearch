@@ -1,11 +1,41 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './umas.css';
+
+const columns = [
+    { key: 'name', label: 'Name' },
+    { key: 'birth', label: 'Birth' },
+    { key: 'height', label: 'Height' },
+    { key: 'dorm', label: 'Dormitory' },
+    { key: 'speed', label: 'Speed' },
+    { key: 'stamina', label: 'Stamina' },
+    { key: 'power', label: 'Power' },
+    { key: 'guts', label: 'Guts' },
+    { key: 'wit', label: 'Wit' },
+];
+
+const emptyFilters = Object.fromEntries(columns.map(({ key }) => [key, '']));
 
 export function Search() {
     const [umas, setUmas] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
+    const [filters, setFilters] = useState(emptyFilters);
+    const [areFiltersVisible, setAreFiltersVisible] = useState(true);
+
+    const filteredUmas = useMemo(
+        () => umas.filter((uma) =>
+            columns.every(({ key }) => {
+                const filter = filters[key].trim().toLowerCase();
+                return !filter || String(uma[key] ?? '').toLowerCase().includes(filter);
+            })
+        ),
+        [umas, filters]
+    );
+
+    function updateFilter(key, value) {
+        setFilters((currentFilters) => ({ ...currentFilters, [key]: value }));
+    }
 
     useEffect(() => {
         async function loadUmas() {
@@ -36,42 +66,82 @@ export function Search() {
             <h1>All Umas</h1>
             {isLoading && <p>Loading Umas...</p>}
             {error && <p className="umas-list-error" role="alert">{error}</p>}
-            {!isLoading && !error && umas.length === 0 && <p>No Umas found.</p>}
-            {!isLoading && umas.length > 0 && (
-                <div className="umas-table-container">
-                    <table className="umas-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Name</th>
-                                <th scope="col">Birth</th>
-                                <th scope="col">Height</th>
-                                <th scope="col">Dormitory</th>
-                                <th scope="col">Speed</th>
-                                <th scope="col">Stamina</th>
-                                <th scope="col">Power</th>
-                                <th scope="col">Guts</th>
-                                <th scope="col">Wit</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {umas.map((uma) => (
-                                <tr key={uma.id}>
-                                    <th scope="row">
-                                        <Link to={`/uma/${uma.id}`}>{uma.name ?? '-'}</Link>
-                                    </th>
-                                    <td>{uma.birth ?? '-'}</td>
-                                    <td>{uma.height ?? '-'}</td>
-                                    <td>{uma.dorm ?? '-'}</td>
-                                    <td>{uma.speed ?? '-'}</td>
-                                    <td>{uma.stamina ?? '-'}</td>
-                                    <td>{uma.power ?? '-'}</td>
-                                    <td>{uma.guts ?? '-'}</td>
-                                    <td>{uma.wit ?? '-'}</td>
-                                </tr>
+            {!isLoading && !error && (
+                <>
+                    <div className="umas-filter-toolbar">
+                        <button
+                            type="button"
+                            className="umas-filter-toggle"
+                            aria-expanded={areFiltersVisible}
+                            aria-controls="umas-filters"
+                            onClick={() => setAreFiltersVisible((visible) => !visible)}
+                        >
+                            {areFiltersVisible ? 'Hide filters' : 'Show filters'}
+                        </button>
+                        <button
+                            type="button"
+                            className="umas-filter-clear"
+                            onClick={() => setFilters({ ...emptyFilters })}
+                            disabled={columns.every(({ key }) => filters[key] === '')}
+                        >
+                            Clear filters
+                        </button>
+                        {umas.length > 0 && (
+                            <span className="umas-result-count">
+                                {filteredUmas.length} of {umas.length} Umas
+                            </span>
+                        )}
+                    </div>
+
+                    {areFiltersVisible && (
+                        <div className="umas-filters" id="umas-filters">
+                            {columns.map(({ key, label }) => (
+                                <label key={key} htmlFor={`uma-filter-${key}`}>
+                                    {label}
+                                    <input
+                                        id={`uma-filter-${key}`}
+                                        type="search"
+                                        value={filters[key]}
+                                        onChange={(event) => updateFilter(key, event.target.value)}
+                                    />
+                                </label>
                             ))}
-                        </tbody>
-                    </table>
-                </div>
+                        </div>
+                    )}
+
+                    {umas.length === 0 ? (
+                        <p>No Umas found.</p>
+                    ) : filteredUmas.length === 0 ? (
+                        <p>No Umas match the current filters.</p>
+                    ) : (
+                        <div className="umas-table-container">
+                            <table className="umas-table">
+                                <thead>
+                                    <tr>
+                                        {columns.map(({ key, label }) => (
+                                            <th key={key} scope="col">{label}</th>
+                                        ))}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {filteredUmas.map((uma) => (
+                                        <tr key={uma.id}>
+                                            {columns.map(({ key }) => (
+                                                key === 'name' ? (
+                                                    <th key={key} scope="row">
+                                                        <Link to={`/uma/${uma.id}`}>{uma.name ?? '-'}</Link>
+                                                    </th>
+                                                ) : (
+                                                    <td key={key}>{uma[key] ?? '-'}</td>
+                                                )
+                                            ))}
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </>
             )}
         </section>
     );

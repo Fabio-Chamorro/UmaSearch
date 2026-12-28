@@ -2,6 +2,74 @@
   text-align: left;
 }
 
+.umas-filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.umas-filter-toggle,
+.umas-filter-clear {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #4b5563;
+  border-radius: 0.25rem;
+  background-color: #1f1f1f;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.umas-filter-toggle:hover,
+.umas-filter-clear:hover:not(:disabled) {
+  background-color: #383838;
+}
+
+.umas-filter-toggle:focus-visible,
+.umas-filter-clear:focus-visible,
+.umas-filters input:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.umas-filter-clear:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.umas-result-count {
+  margin-left: auto;
+  color: #4b5563;
+}
+
+.umas-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.25rem;
+  background-color: #f9fafb;
+}
+
+.umas-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.umas-filters input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem;
+  border: 1px solid #9ca3af;
+  border-radius: 0.25rem;
+  font: inherit;
+}
+
 .umas-table-container {
   max-width: 100%;
   overflow-x: auto;
